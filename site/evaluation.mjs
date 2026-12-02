@@ -6,8 +6,11 @@ for (const [key, name] of [
 ]) {
   const tr = document.createElement("tr"),
     m = r.metrics[key];
+  const label = document.createElement("th");
+  label.scope = "row";
+  label.textContent = name;
+  tr.append(label);
   for (const v of [
-    name,
     m.top1 + "/" + r.scenarioCount,
     m.top5 + "/" + r.scenarioCount,
     m.mrr5.toFixed(3),
@@ -38,18 +41,23 @@ document.querySelector("#validation").textContent =
 const errors = r.predictions.filter(
   (c) => c.rankings.reranked[0] !== c.expected,
 );
-document.querySelector("#misses").textContent = errors.length
-  ? errors
-      .map(
-        (c) =>
-          c.case +
-          " · “" +
-          c.query +
-          "” (expected " +
-          c.expected +
-          ", returned " +
-          (c.rankings.reranked[0] ?? "none") +
-          ")",
-      )
-      .join("  •  ")
-  : "All expected sections ranked first on this fixture.";
+const misses = document.querySelector("#misses");
+if (errors.length) {
+  const list = document.createElement("ul");
+  for (const c of errors) {
+    const item = document.createElement("li");
+    item.textContent =
+      c.case +
+      " · “" +
+      c.query +
+      "” (expected " +
+      c.expected +
+      ", returned " +
+      (c.rankings.reranked[0] ?? "none") +
+      ")";
+    list.append(item);
+  }
+  misses.append(list);
+} else {
+  misses.textContent = "All expected sections ranked first on this fixture.";
+}

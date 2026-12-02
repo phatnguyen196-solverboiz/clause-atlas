@@ -3,124 +3,198 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4fa" />
     <meta
       name="description"
       content="Trace clauses in Vietnamese sample contracts to page-verified passages from a fictional workshop handbook."
     />
-    <title>Clause Atlas · Contract workbench</title>
+    <title>Clause Atlas · Contract Workbench</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23284e40'/%3E%3Cpath d='m8 29 8-18 5 9 4-9 7 18' stroke='%23fff7de' fill='none' stroke-width='2'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%233e2ab4'/%3E%3Cpath d='M12 10h13l4 4v16H12zM16 16h6m-6 5h9m-9 5h6' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="fonts/manrope.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <div class="brand">
-        <span class="mark" aria-hidden="true">Λ</span>Clause Atlas
-      </div>
-      <nav>
-        <a href="#workspace">Workbench</a
-        ><a href="evaluation.html">Evaluation ↗</a
-        ><a href="https://github.com/phatnguyen196-solverboiz/clause-atlas"
-          >GitHub ↗</a
+    <a class="skip" href="#workspace">Skip to workbench</a>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="./" translate="no"
+          ><span class="mark" aria-hidden="true"><i></i></span>Clause Atlas</a
         >
-      </nav>
+        <nav aria-label="Main navigation">
+          <a href="./" aria-current="page">Workbench</a>
+          <a href="evaluation.html">Evaluation</a>
+          <a
+            class="repo-link"
+            href="https://github.com/phatnguyen196-solverboiz/clause-atlas"
+            >GitHub<span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
     </header>
-    <main id="workspace">
-      <section class="mast">
-        <div>
-          <p class="kicker">DOCUMENT RESEARCH</p>
-          <h1>Contract workbench<span>.</span></h1>
-          <p>Trace a clause to its source, one page at a time.</p>
+    <main class="shell" id="workspace" tabindex="-1">
+      <section class="mast" aria-labelledby="title">
+        <div class="mast-copy">
+          <h1 id="title">Contract Workbench</h1>
+          <p>
+            Read a Vietnamese contract beside the handbook passages it matches.
+          </p>
+          <p class="privacy">
+            <span aria-hidden="true"></span> Files stay on your device
+          </p>
         </div>
-        <div class="private">● &nbsp;Processed on your device</div>
+        <div class="mast-art" aria-hidden="true">
+          <i class="art-sheet art-sheet-back"></i
+          ><i class="art-sheet art-sheet-front"><b></b><b></b><b></b></i
+          ><i class="art-marker">✓</i>
+        </div>
       </section>
-      <div class="toolbar">
-        <div>
-          <label for="sample">Sample document</label
-          ><select id="sample">
-            <option value="workshop-contract.pdf">
-              Workshop agreement · Text PDF
+
+      <section class="toolbar" aria-label="Document controls">
+        <div class="field sample-field">
+          <label for="sample">Sample document</label>
+          <select id="sample" name="sample">
+            <option value="" disabled>Uploaded file</option>
+            <option value="workshop-contract.pdf" selected>
+              Workshop Agreement · Text PDF
             </option>
             <option value="workshop-scan.pdf">
-              Workshop agreement · Scanned PDF
+              Workshop Agreement · Scanned PDF
             </option>
             <option value="workshop-photo.jpg">
-              Workshop agreement · Photo
+              Workshop Agreement · Photo
             </option>
           </select>
         </div>
-        <div>
-          <label for="date">Reference date</label
-          ><input type="date" id="date" value="2025-06-01" required />
+        <div class="field date-field">
+          <label for="date">Handbook date</label>
+          <input
+            type="date"
+            id="date"
+            name="reference-date"
+            value="2025-06-01"
+            required
+          />
         </div>
-        <button id="upload" class="primary">↑ &nbsp; Upload document</button
-        ><input
-          hidden
-          type="file"
-          id="file"
-          accept=".pdf,.jpg,.jpeg,.png,.webp"
-        />
-        <div class="status" id="status" aria-live="polite">Opening sample…</div>
-      </div>
+        <div class="upload-field">
+          <button id="upload" class="primary" type="button">
+            <span aria-hidden="true">↑</span> Upload Document
+          </button>
+          <input
+            hidden
+            type="file"
+            id="file"
+            name="document"
+            aria-label="Upload document"
+            accept=".pdf,.jpg,.jpeg,.png,.webp"
+          />
+        </div>
+        <p class="status" id="status" role="status">Opening sample…</p>
+      </section>
+
       <div class="bench">
-        <aside>
-          <div class="panelhead">
-            <h2>Clause index</h2>
-            <span id="count" class="count">—</span>
+        <aside class="clause-panel" aria-labelledby="clauses-title">
+          <div class="panel-head">
+            <h2 id="clauses-title">Clause Index</h2>
+            <span id="count" class="count" hidden></span>
           </div>
-          <div id="sourceName" class="filename"></div>
+          <div id="sourceName" class="filename" translate="no"></div>
           <div id="clauses" class="clauselist"></div>
         </aside>
-        <section class="desk">
-          <div class="panelhead">
-            <h2>Evidence desk</h2>
-            <span class="tag">Synthetic collection</span>
-          </div>
-          <div class="paper">
-            <div class="eyebrow">
-              CONTRACT EXCERPT <span id="pageLabel"></span>
+
+        <section class="compare" aria-label="Evidence desk">
+          <section class="source-panel" aria-labelledby="source-title">
+            <div class="panel-head">
+              <h2 id="source-title">
+                <span class="panel-dot" aria-hidden="true"></span>Contract
+                Excerpt
+              </h2>
+              <span class="page-label" id="pageLabel"></span>
             </div>
-            <h3 id="clauseTitle">Opening document…</h3>
-            <div id="excerpt" lang="vi"></div>
-            <button id="viewSource" class="link" disabled>
-              View source page ↗
-            </button>
-          </div>
-          <form id="search">
-            <label for="query">Search the reference handbook</label>
-            <div class="query">
-              <input
-                id="query"
-                maxlength="500"
-                placeholder="e.g. When is the monthly payday?"
-                autocomplete="off"
-              /><button>Search</button>
+            <div class="source-body">
+              <h3 id="clauseTitle">Opening document…</h3>
+              <div id="excerpt" lang="vi"></div>
+              <button
+                id="viewSource"
+                class="source-preview"
+                type="button"
+                disabled
+                hidden
+              >
+                <span class="preview-window" aria-hidden="true"
+                  ><span class="preview-sheet" id="previewSheet"
+                    ><img
+                      id="sourceThumb"
+                      alt=""
+                      width="595"
+                      height="842" /><span
+                      id="thumbBox"
+                      class="highlight"
+                    ></span></span
+                ></span>
+                <span class="preview-action"
+                  >View source page <span aria-hidden="true">↗</span></span
+                >
+              </button>
             </div>
-          </form>
-          <div class="resultshead">
-            <h3>Reference passages</h3>
-            <button class="link" id="reset" hidden>Use selected clause</button>
-          </div>
-          <div id="results" aria-live="polite"></div>
+          </section>
+
+          <section class="reference-panel" aria-labelledby="reference-title">
+            <div class="panel-head">
+              <h2 id="reference-title">
+                <span class="panel-dot" aria-hidden="true"></span>Handbook
+                Matches
+              </h2>
+              <span id="matchCount" class="count" hidden></span>
+            </div>
+            <form id="search">
+              <label for="query">Search in English or Vietnamese</label>
+              <div class="query">
+                <input
+                  id="query"
+                  name="query"
+                  type="search"
+                  maxlength="500"
+                  placeholder="e.g. Who approves overtime?…"
+                  autocomplete="off"
+                />
+                <button type="submit">Search</button>
+              </div>
+              <button type="button" class="link" id="reset" hidden>
+                Use Selected Clause
+              </button>
+            </form>
+            <div id="results" aria-live="polite"></div>
+          </section>
         </section>
       </div>
       <footer>
         <span
-          >Fictional contracts and reference policies. Matches show textual
-          evidence only.</span
-        ><a href="samples/workshop-handbook.pdf">Download handbook ↗</a>
+          >Fictional contract and handbook. Matches are for demonstration.</span
+        >
+        <a href="samples/workshop-handbook.pdf"
+          >Download the Handbook <span aria-hidden="true">↗</span></a
+        >
       </footer>
     </main>
-    <dialog id="viewer">
+    <dialog id="viewer" aria-labelledby="viewerTitle">
       <div class="modalhead">
-        <h2 id="viewerTitle">Source page</h2>
-        <button id="close" aria-label="Close page viewer">Close ×</button>
+        <h2 id="viewerTitle">Source Page</h2>
+        <button id="close" type="button" aria-label="Close page viewer">
+          Close <span aria-hidden="true">×</span>
+        </button>
       </div>
       <div id="frame">
-        <img id="pageImg" alt="Selected page" />
-        <div id="box" hidden></div>
+        <img id="pageImg" alt="Selected page" width="595" height="842" />
+        <div id="box" class="highlight" hidden></div>
       </div>
     </dialog>
     <script src="vendor/tesseract.min.js" defer></script>

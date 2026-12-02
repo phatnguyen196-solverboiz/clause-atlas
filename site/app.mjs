@@ -16,20 +16,33 @@ let state,
 const status = (m) => {
   $("status").textContent = m;
 };
-function showPage(title, url, rect) {
-  $("viewerTitle").textContent = title;
-  $("pageImg").src = url;
-  $("pageImg").alt = title;
-  const box = $("box");
+function drawHighlight(box, rect) {
   box.hidden = !rect;
-  if (rect)
-    Object.assign(box.style, {
-      left: 100 * Math.max(0, rect.x - 0.008) + "%",
-      top: 100 * Math.max(0, rect.y - 0.006) + "%",
-      width: 100 * Math.min(1 - rect.x, rect.right - rect.x + 0.016) + "%",
-      height: 100 * (rect.bottom - rect.y + 0.012) + "%",
-    });
-  $("viewer").showModal();
+  if (!rect) return;
+  const left = Math.max(0, rect.x - 0.008);
+  const top = Math.max(0, rect.y - 0.006);
+  Object.assign(box.style, {
+    left: 100 * left + "%",
+    top: 100 * top + "%",
+    width: 100 * (Math.min(1, rect.right + 0.008) - left) + "%",
+    height: 100 * (Math.min(1, rect.bottom + 0.006) - top) + "%",
+  });
+}
+function showPage(title, url, rect) {
+  const viewer = $("viewer");
+  const image = $("pageImg");
+  $("viewerTitle").textContent = title;
+  image.alt = title;
+  drawHighlight($("box"), rect);
+  image.onload = () => {
+    if (viewer.open && rect) {
+      const y = $("frame").offsetTop + rect.y * image.clientHeight;
+      viewer.scrollTop = Math.max(0, y - viewer.clientHeight / 3);
+    }
+  };
+  image.src = url;
+  viewer.showModal();
+  viewer.scrollTop = 0;
 }
 async function showReference(row) {
   try {
@@ -72,6 +85,8 @@ function renderResults() {
         .filter((h) => accepted(h) && verifyQuote(h.r, referencePages))
         .slice(0, 5)
     : [];
+  $("matchCount").textContent = hits.length;
+  $("matchCount").hidden = false;
   if (!hits.length) {
     out.append(
       node(
@@ -84,29 +99,41 @@ function renderResults() {
     );
     return;
   }
-  for (const { r } of hits) {
-    const card = node("article", "result", "");
-    card.append(
+  const additional = document.createElement("details");
+  additional.className = "more-results";
+  if (hits.length > 1) {
+    additional.append(
       node(
-        "div",
-        "meta",
-        r.id +
-          "  /  HANDBOOK " +
-          r.revision +
-          "  /  P. " +
-          r.page +
-          "  ·  QUOTE VERIFIED",
+        "summary",
+        "",
+        hits.length - 1 + (hits.length === 2 ? " more match" : " more matches"),
       ),
     );
-    card.append(node("h4", "", r.title));
+  }
+  for (const [i, { r }] of hits.entries()) {
+    const card = node("article", "result", "");
+    const heading = node("div", "result-head", "");
+    heading.append(
+      node(
+        "span",
+        "meta",
+        r.id + " · Page " + r.page + " · Rev. " + r.revision,
+      ),
+      node("span", "verified", "Quote verified"),
+    );
+    card.append(heading, node("h3", "", r.title));
     const quote = node("blockquote", "", r.quote);
     quote.lang = "vi";
     card.append(quote, node("p", "gloss", r.gloss));
-    const b = node("button", "link", "View reference page ↗");
+    const b = node("button", "link", "View reference page");
+    const arrow = node("span", "", "↗");
+    arrow.setAttribute("aria-hidden", "true");
+    b.append(arrow);
     b.onclick = () => showReference(r);
     card.append(b);
-    out.append(card);
+    (i === 0 ? out : additional).append(card);
   }
+  if (hits.length > 1) out.append(additional);
 }
 function selectClause(i) {
   selected = i;
@@ -117,8 +144,13 @@ function selectClause(i) {
   $("excerpt").textContent = c.text.startsWith(c.title)
     ? c.text.slice(c.title.length).trim()
     : c.text;
-  $("pageLabel").textContent =
-    "P. " + c.page + "  /  " + c.method.toUpperCase();
+  $("pageLabel").textContent = "Page " + c.page + " · " + c.method;
+  $("sourceThumb").src = state.pages[c.page - 1].preview;
+  $("previewSheet").style.setProperty(
+    "--lift",
+    -100 * Math.max(0, c.y - 0.055) + "%",
+  );
+  drawHighlight($("thumbBox"), c);
   [...$("clauses").children].forEach((b, j) =>
     b.setAttribute("aria-current", String(i === j)),
   );
@@ -127,21 +159,19 @@ function selectClause(i) {
 function renderDocument() {
   $("sourceName").textContent = state.name;
   $("count").textContent = state.clauses.length;
+  $("count").hidden = false;
   $("clauses").replaceChildren();
   state.clauses.forEach((c, i) => {
     const b = node("button", "", "");
     b.append(
-      node(
-        "span",
-        "indexmeta",
-        "PAGE " + c.page + "  /  " + c.method.toUpperCase(),
-      ),
+      node("span", "indexmeta", "Page " + c.page + " · " + c.method),
       node("span", "", c.title),
     );
     b.onclick = () => selectClause(i);
     $("clauses").append(b);
   });
   $("viewSource").disabled = false;
+  $("viewSource").hidden = false;
   selectClause(0);
 }
 async function loadDocument(getFile) {
@@ -164,7 +194,15 @@ async function loadDocument(getFile) {
     );
   } catch (e) {
     status("Could not open document: " + e.message);
-    if (!state) $("clauseTitle").textContent = "Choose another document";
+    if (state) {
+      $("sample").value = Array.from($("sample").options).some(
+        (option) => option.value === state.name,
+      )
+        ? state.name
+        : "";
+    } else {
+      $("clauseTitle").textContent = "Choose another document";
+    }
   } finally {
     loading = false;
     $("upload").disabled = false;
@@ -196,14 +234,17 @@ $("search").onsubmit = (e) => {
   question = $("query").value.trim();
   renderResults();
 };
-$("reset").onclick = () => selectClause(selected);
+$("reset").onclick = () => {
+  selectClause(selected);
+  $("query").focus();
+};
 $("date").onchange = renderResults;
 $("sample").onchange = () => loadDocument(sample);
 $("upload").onclick = () => $("file").click();
 $("file").onchange = (e) => {
   const file = e.target.files[0];
   if (file) {
-    $("sample").selectedIndex = -1;
+    $("sample").value = "";
     loadDocument(() => file);
   }
   e.target.value = "";

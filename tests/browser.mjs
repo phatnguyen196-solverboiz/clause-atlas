@@ -24,7 +24,16 @@ try {
   await ready();
   assert.equal(await page.locator("#clauses button").count(), 6);
   assert.match(await page.locator(".result").first().innerText(), /H01/);
-  await page.getByRole("button", { name: "View source page" }).click();
+  assert.ok(
+    await page
+      .locator("#sourceThumb")
+      .evaluate((image) => image.complete && image.naturalWidth > 0),
+  );
+  const source = await page.locator(".source-panel").boundingBox();
+  const reference = await page.locator(".reference-panel").boundingBox();
+  assert.equal(reference.y, source.y);
+  assert.ok(reference.x >= source.x + source.width);
+  await page.getByRole("button", { name: "View source page" }).press("Enter");
   await page.locator("dialog[open] #box:not([hidden])").waitFor();
   await page.getByRole("button", { name: "Close page viewer" }).click();
   await page
@@ -33,20 +42,26 @@ try {
     .click();
   await page.locator("dialog[open] #box:not([hidden])").waitFor();
   await page.getByRole("button", { name: "Close page viewer" }).click();
+  await page.locator(".more-results summary").press("Enter");
+  assert.equal(await page.locator(".more-results").getAttribute("open"), "");
   await page.locator("#date").fill("2024-04-01");
   await page.locator("#date").dispatchEvent("change");
   assert.match(await page.locator(".result").first().innerText(), /20 ngày/);
   await page.locator("#date").fill("2025-06-01");
   await page.locator("#date").dispatchEvent("change");
   await page.locator("#query").fill("who approves overtime?");
-  await page.locator("#search button").click();
+  await page.getByRole("button", { name: "Search", exact: true }).click();
   assert.match(await page.locator(".result").first().innerText(), /H06/);
   await page.locator("#query").fill("telescope rocket galaxy");
-  await page.locator("#search button").click();
+  await page.getByRole("button", { name: "Search", exact: true }).click();
   assert.equal(await page.locator(".result").count(), 0);
   await page.locator("#reset").click();
   if (process.env.SCREENSHOT) {
     await fs.mkdir("docs", { recursive: true });
+    await page.locator("body").evaluate(async () => {
+      await document.fonts.ready;
+      document.activeElement.blur();
+    });
     await page.screenshot({ path: "docs/workbench.png" });
   }
   await page.locator("#sample").selectOption("workshop-scan.pdf");
@@ -65,13 +80,11 @@ try {
   await ready();
   assert.match(await page.locator("#sourceName").innerText(), /photo/);
   assert.equal(await page.locator("#clauses button").count(), 3);
-  await page
-    .locator("#file")
-    .setInputFiles({
-      name: "broken.pdf",
-      mimeType: "application/pdf",
-      buffer: Buffer.from("invalid"),
-    });
+  await page.locator("#file").setInputFiles({
+    name: "broken.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("invalid"),
+  });
   await page.waitForFunction(() =>
     document.querySelector("#status").textContent.includes("Could not open"),
   );
@@ -82,6 +95,9 @@ try {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
+  const mobileSource = await page.locator(".source-panel").boundingBox();
+  const mobileReference = await page.locator(".reference-panel").boundingBox();
+  assert.ok(mobileReference.y >= mobileSource.y + mobileSource.height);
   await page.getByRole("link", { name: /Evaluation/ }).click();
   await page.waitForFunction(
     () => document.querySelectorAll("tbody tr").length === 3,
