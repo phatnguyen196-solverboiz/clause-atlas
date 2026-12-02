@@ -1,0 +1,482 @@
+[
+  {
+    "case": "S01",
+    "query": "How long is the initial trial period at the workshop?",
+    "expected": "H01",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S02",
+    "query": "Where is the reviewer recorded before the trial ends?",
+    "expected": "H01",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S03",
+    "query": "Tôi muốn biết giai đoạn thử kéo dài mấy ngày.",
+    "expected": "H01",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S04",
+    "query": "Trong phiếu thử việc ai đánh giá và ngày nào kết thúc?",
+    "expected": "H01",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S05",
+    "query": "How can a new starter check when their trial period finishes?",
+    "expected": "H01",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S06",
+    "query": "Which record separates trial pay from a bonus?",
+    "expected": "H02",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S07",
+    "query": "What amount will I earn while I am still on probation?",
+    "expected": "H02",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S08",
+    "query": "Lương thử việc có được ghi chung với tiền thưởng không?",
+    "expected": "H02",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S09",
+    "query": "Tôi tìm con số tiền công thử việc ở phiếu nào?",
+    "expected": "H02",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S10",
+    "query": "Where should the employer write the trial wage?",
+    "expected": "H02",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S11",
+    "query": "Is my monthly salary written in VND?",
+    "expected": "H03",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S12",
+    "query": "Which line separates the base wage from allowances?",
+    "expected": "H03",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S13",
+    "query": "Phụ cấp có nằm trong lương cơ bản không?",
+    "expected": "H03",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S14",
+    "query": "Tôi tìm khoản lương cố định trước các phụ cấp ở đâu?",
+    "expected": "H03",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S15",
+    "query": "Which amount is the recurring monthly salary before extras?",
+    "expected": "H03",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S16",
+    "query": "If payday falls on a day off, what record changes?",
+    "expected": "H04",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S17",
+    "query": "When does the workshop transfer monthly wages?",
+    "expected": "H04",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S18",
+    "query": "Ngày nhận lương rơi vào ngày nghỉ thì tra ở đâu?",
+    "expected": "H04",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S19",
+    "query": "Lịch chuyển lương hằng tháng ghi ngày nào?",
+    "expected": "H04",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S20",
+    "query": "Where do I check if payroll is on the 25th?",
+    "expected": "H04",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S21",
+    "query": "Where are the standard weekly hours recorded?",
+    "expected": "H05",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S22",
+    "query": "Which sheet lists the start and finish of each shift?",
+    "expected": "H05",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S23",
+    "query": "Bắt đầu và kết thúc ca làm xem ở bảng nào?",
+    "expected": "H05",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S24",
+    "query": "Theo lịch tiêu chuẩn tôi làm bao nhiêu giờ mỗi tuần?",
+    "expected": "H05",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S25",
+    "query": "How do I find my normal working hours across the week?",
+    "expected": "H05",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S26",
+    "query": "Who signs off on extra hours after the scheduled shift?",
+    "expected": "H06",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S27",
+    "query": "Which record shows the actual overtime worked?",
+    "expected": "H06",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S28",
+    "query": "Trước khi tăng ca thì ai ghi yêu cầu?",
+    "expected": "H06",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S29",
+    "query": "Sổ làm thêm có ghi số giờ thực tế sau ca không?",
+    "expected": "H06",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S30",
+    "query": "If I work late, where does the shift lead record my confirmation?",
+    "expected": "H06",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S31",
+    "query": "Where can I find how long my lunch break lasts?",
+    "expected": "H07",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S32",
+    "query": "Does the roster include a start time for a meal break?",
+    "expected": "H07",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S33",
+    "query": "Bảng phân ca ghi thời lượng nghỉ trưa ở đâu?",
+    "expected": "H07",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S34",
+    "query": "Khoảng nghỉ ăn trong ca bắt đầu lúc nào?",
+    "expected": "H07",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S35",
+    "query": "Which schedule lets me check when to stop for lunch?",
+    "expected": "H07",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S36",
+    "query": "Who updates a change to my weekly day off?",
+    "expected": "H08",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S37",
+    "query": "Where is each week's rest day marked?",
+    "expected": "H08",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S38",
+    "query": "Nếu đổi ngày nghỉ tuần thì ai sửa bảng?",
+    "expected": "H08",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S39",
+    "query": "Trong lịch tuần ngày nghỉ hằng tuần của tôi ở đâu?",
+    "expected": "H08",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S40",
+    "query": "Where does the team lead put the new day off each week?",
+    "expected": "H08",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S41",
+    "query": "Which form shows how much vacation I have left?",
+    "expected": "H09",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S42",
+    "query": "Does the annual leave form include the approval date?",
+    "expected": "H09",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S43",
+    "query": "Tôi xem số dư phép sau khi gửi đơn ở đâu?",
+    "expected": "H09",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S44",
+    "query": "Số ngày đề nghị nghỉ phép được lưu như thế nào?",
+    "expected": "H09",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S45",
+    "query": "Where do I check my paid leave balance?",
+    "expected": "H09",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S46",
+    "query": "Where is my main office address documented?",
+    "expected": "H10",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S47",
+    "query": "What date must be recorded if the worksite moves?",
+    "expected": "H10",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S48",
+    "query": "Đổi địa điểm làm việc cần lưu địa chỉ nào?",
+    "expected": "H10",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S49",
+    "query": "Hợp đồng ghi nơi làm việc chính ở phần nào?",
+    "expected": "H10",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S50",
+    "query": "Which record shows when a relocation takes effect?",
+    "expected": "H10",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S51",
+    "query": "What receipts are needed after a business trip?",
+    "expected": "H11",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S52",
+    "query": "Who records the travel reimbursement decision?",
+    "expected": "H11",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S53",
+    "query": "Xin hoàn công tác phí cần nộp chứng từ gì?",
+    "expected": "H11",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S54",
+    "query": "Hồ sơ đi công tác có cần lịch trình không?",
+    "expected": "H11",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S55",
+    "query": "Which file links my itinerary to travel expenses?",
+    "expected": "H11",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S56",
+    "query": "What condition should be recorded when I receive a laptop?",
+    "expected": "H12",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S57",
+    "query": "Where is an asset return signed off?",
+    "expected": "H12",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S58",
+    "query": "Khi nhận máy tính tôi ghi mã tài sản ở đâu?",
+    "expected": "H12",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S59",
+    "query": "Trả thiết bị thì cập nhật biên bản nào?",
+    "expected": "H12",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S60",
+    "query": "Which handover record identifies the device I was issued?",
+    "expected": "H12",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S61",
+    "query": "Who may read internal data in the sample workshop?",
+    "expected": "H13",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S62",
+    "query": "Who gets notified if confidential files are shared accidentally?",
+    "expected": "H13",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S63",
+    "query": "Danh mục bảo mật ghi người được tiếp cận ở đâu?",
+    "expected": "H13",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S64",
+    "query": "Nếu lộ thông tin do gửi nhầm thì báo cho ai?",
+    "expected": "H13",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S65",
+    "query": "Where can I find the contact for a data leak?",
+    "expected": "H13",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S66",
+    "query": "Where can I see a fixed term agreement's expiry date?",
+    "expected": "H14",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S67",
+    "query": "What confirmation do both parties keep after renewal?",
+    "expected": "H14",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S68",
+    "query": "Ngày hiệu lực của hợp đồng xác định thời hạn ghi ở đâu?",
+    "expected": "H14",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S69",
+    "query": "Khi gia hạn hai bên lưu xác nhận gì?",
+    "expected": "H14",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S70",
+    "query": "Which page states the contract duration?",
+    "expected": "H14",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S71",
+    "query": "What dates go on a resignation notice?",
+    "expected": "H15",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S72",
+    "query": "Who records receipt when I quit?",
+    "expected": "H15",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S73",
+    "query": "Thông báo nghỉ việc cần ghi ngày gửi hay ngày cuối?",
+    "expected": "H15",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S74",
+    "query": "Tôi nộp đơn thôi việc thì ai ghi thời điểm nhận?",
+    "expected": "H15",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S75",
+    "query": "Which document identifies my intended last working day?",
+    "expected": "H15",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S76",
+    "query": "Who pays the tuition before enrollment?",
+    "expected": "H16",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S77",
+    "query": "Which file should contain the course fee invoice?",
+    "expected": "H16",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S78",
+    "query": "Trước khóa học hồ sơ đào tạo ghi bên thanh toán nào?",
+    "expected": "H16",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S79",
+    "query": "Học phí được lưu cùng hóa đơn ở đâu?",
+    "expected": "H16",
+    "date": "2025-06-01"
+  },
+  {
+    "case": "S80",
+    "query": "Where does the agreement about training expenses go?",
+    "expected": "H16",
+    "date": "2025-06-01"
+  }
+]

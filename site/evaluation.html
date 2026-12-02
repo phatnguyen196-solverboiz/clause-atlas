@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evaluation · Clause Atlas</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true">Λ</span>Clause Atlas
+      </div>
+      <nav>
+        <a href="./">Workbench</a
+        ><a href="data/evaluation.json">Raw results ↗</a>
+      </nav>
+    </header>
+    <main class="report">
+      <section class="mast">
+        <div>
+          <p class="kicker">RETRIEVAL STUDY</p>
+          <h1>Evaluation<span>.</span></h1>
+          <p>
+            80 authored English and Vietnamese queries against a fictional
+            workshop handbook.
+          </p>
+        </div>
+      </section>
+      <h2>Does reranking find the right section?</h2>
+      <p>
+        Each scenario has one expected section. All three methods use the same
+        collection and reference date. Recall@5 counts searches with the
+        expected section among the first five. MRR@5 rewards placing it closer
+        to the top.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Top 1</th>
+            <th>Recall@5</th>
+            <th>MRR@5</th>
+          </tr>
+        </thead>
+        <tbody id="metrics"></tbody>
+      </table>
+      <h2>What the citation check catches</h2>
+      <p id="validation">Loading results…</p>
+      <h2>Which queries were difficult?</h2>
+      <div id="misses"></div>
+      <h2>Scope of the evidence</h2>
+      <p>
+        The scenarios cover 16 known handbook topics, with five questions per
+        topic. The same project authors designed the vocabulary and evaluation
+        questions. These figures measure retrieval on a small synthetic
+        collection. They do not measure legal correctness, performance on unseen
+        contracts, or general OCR accuracy.
+      </p>
+      <footer>
+        <a href="./">← Return to workbench</a
+        ><a href="data/evaluation.json">Download per-query rankings ↗</a>
+      </footer>
+    </main>
+    <script type="module" src="evaluation.mjs"></script>
+  </body>
+</html>

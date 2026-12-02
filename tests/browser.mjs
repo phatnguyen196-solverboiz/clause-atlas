@@ -1,0 +1,96 @@
+// Run against the built app: npm start, then node tests/browser.mjs.
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.CHROME_PATH
+    ? { executablePath: process.env.CHROME_PATH }
+    : {}),
+});
+const page = await browser.newPage({ viewport: { width: 1440, height: 1040 } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+const status = () => page.locator("#status").innerText();
+const ready = () =>
+  page.waitForFunction(
+    () =>
+      document.querySelector("#status")?.textContent.includes("passages ready"),
+    null,
+    { timeout: 180000 },
+  );
+try {
+  await page.goto(process.env.DEMO_URL || "http://127.0.0.1:4173/");
+  await ready();
+  assert.equal(await page.locator("#clauses button").count(), 6);
+  assert.match(await page.locator(".result").first().innerText(), /H01/);
+  await page.getByRole("button", { name: "View source page" }).click();
+  await page.locator("dialog[open] #box:not([hidden])").waitFor();
+  await page.getByRole("button", { name: "Close page viewer" }).click();
+  await page
+    .getByRole("button", { name: "View reference page" })
+    .first()
+    .click();
+  await page.locator("dialog[open] #box:not([hidden])").waitFor();
+  await page.getByRole("button", { name: "Close page viewer" }).click();
+  await page.locator("#date").fill("2024-04-01");
+  await page.locator("#date").dispatchEvent("change");
+  assert.match(await page.locator(".result").first().innerText(), /20 ngày/);
+  await page.locator("#date").fill("2025-06-01");
+  await page.locator("#date").dispatchEvent("change");
+  await page.locator("#query").fill("who approves overtime?");
+  await page.locator("#search button").click();
+  assert.match(await page.locator(".result").first().innerText(), /H06/);
+  await page.locator("#query").fill("telescope rocket galaxy");
+  await page.locator("#search button").click();
+  assert.equal(await page.locator(".result").count(), 0);
+  await page.locator("#reset").click();
+  if (process.env.SCREENSHOT) {
+    await fs.mkdir("docs", { recursive: true });
+    await page.screenshot({ path: "docs/workbench.png" });
+  }
+  await page.locator("#sample").selectOption("workshop-scan.pdf");
+  await ready();
+  console.log(
+    "Scanned PDF:",
+    await status(),
+    await page.locator("#clauses").innerText(),
+  );
+  assert.equal(await page.locator("#clauses button").count(), 6);
+  assert.match(await page.locator("#pageLabel").innerText(), /OCR/);
+  assert.match(await page.locator(".result").first().innerText(), /H01/);
+  await page.locator("#clauses button").nth(2).click();
+  assert.match(await page.locator("#excerpt").innerText(), /08[:.]00/);
+  await page.locator("#file").setInputFiles("site/samples/workshop-photo.jpg");
+  await ready();
+  assert.match(await page.locator("#sourceName").innerText(), /photo/);
+  assert.equal(await page.locator("#clauses button").count(), 3);
+  await page
+    .locator("#file")
+    .setInputFiles({
+      name: "broken.pdf",
+      mimeType: "application/pdf",
+      buffer: Buffer.from("invalid"),
+    });
+  await page.waitForFunction(() =>
+    document.querySelector("#status").textContent.includes("Could not open"),
+  );
+  assert.match(await page.locator("#sourceName").innerText(), /photo/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await page.getByRole("link", { name: /Evaluation/ }).click();
+  await page.waitForFunction(
+    () => document.querySelectorAll("tbody tr").length === 3,
+  );
+  assert.deepEqual(errors, []);
+  console.log("Browser checks passed.");
+} catch (e) {
+  console.error("Status:", await status().catch(() => ""), errors);
+  throw e;
+} finally {
+  await browser.close();
+}

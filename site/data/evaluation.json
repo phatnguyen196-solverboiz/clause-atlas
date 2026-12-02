@@ -1,0 +1,2065 @@
+{
+  "scenarioCount": 80,
+  "metrics": {
+    "bm25": {
+      "top1": 75,
+      "top5": 79,
+      "mrr5": 0.959
+    },
+    "hybrid": {
+      "top1": 78,
+      "top5": 79,
+      "mrr5": 0.981
+    },
+    "reranked": {
+      "top1": 77,
+      "top5": 79,
+      "mrr5": 0.975
+    }
+  },
+  "topCitation": {
+    "emitted": 78,
+    "correct": 77,
+    "wrong": 1,
+    "abstained": 2
+  },
+  "validation": {
+    "verified": 17,
+    "tampered": 51,
+    "rejected": 51
+  },
+  "outOfScope": {
+    "queries": [
+      "How do I fix a broken rocket engine?",
+      "Which recipes use saffron?",
+      "Tôi muốn mua vé xem phim.",
+      "What is the capital of Iceland?",
+      "Mực nước sông hôm nay cao không?",
+      "Which type of telescope tracks planets?"
+    ],
+    "abstained": 5
+  },
+  "predictions": [
+    {
+      "case": "S01",
+      "query": "How long is the initial trial period at the workshop?",
+      "expected": "H01",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H01",
+          "H02",
+          "H04"
+        ],
+        "hybrid": [
+          "H01",
+          "H02",
+          "H04"
+        ],
+        "reranked": [
+          "H01",
+          "H02",
+          "H04"
+        ]
+      }
+    },
+    {
+      "case": "S02",
+      "query": "Where is the reviewer recorded before the trial ends?",
+      "expected": "H01",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H01",
+          "H02",
+          "H11",
+          "H08",
+          "H06"
+        ],
+        "hybrid": [
+          "H01",
+          "H02",
+          "H11",
+          "H08",
+          "H06"
+        ],
+        "reranked": [
+          "H01",
+          "H02",
+          "H11",
+          "H08",
+          "H06"
+        ]
+      }
+    },
+    {
+      "case": "S03",
+      "query": "Tôi muốn biết giai đoạn thử kéo dài mấy ngày.",
+      "expected": "H01",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H01",
+          "H02",
+          "H04",
+          "H09",
+          "H15"
+        ],
+        "hybrid": [
+          "H01",
+          "H02",
+          "H04",
+          "H09",
+          "H15"
+        ],
+        "reranked": [
+          "H01",
+          "H02",
+          "H04",
+          "H09",
+          "H15"
+        ]
+      }
+    },
+    {
+      "case": "S04",
+      "query": "Trong phiếu thử việc ai đánh giá và ngày nào kết thúc?",
+      "expected": "H01",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H01",
+          "H02",
+          "H05",
+          "H14",
+          "H15"
+        ],
+        "hybrid": [
+          "H01",
+          "H02",
+          "H05",
+          "H14",
+          "H15"
+        ],
+        "reranked": [
+          "H01",
+          "H02",
+          "H05",
+          "H14",
+          "H15"
+        ]
+      }
+    },
+    {
+      "case": "S05",
+      "query": "How can a new starter check when their trial period finishes?",
+      "expected": "H01",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H01",
+          "H10",
+          "H02"
+        ],
+        "hybrid": [
+          "H01",
+          "H02",
+          "H10"
+        ],
+        "reranked": [
+          "H01",
+          "H02",
+          "H10"
+        ]
+      }
+    },
+    {
+      "case": "S06",
+      "query": "Which record separates trial pay from a bonus?",
+      "expected": "H02",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H02",
+          "H04",
+          "H01",
+          "H12",
+          "H16"
+        ],
+        "hybrid": [
+          "H02",
+          "H04",
+          "H01",
+          "H12",
+          "H16"
+        ],
+        "reranked": [
+          "H02",
+          "H04",
+          "H01",
+          "H12",
+          "H16"
+        ]
+      }
+    },
+    {
+      "case": "S07",
+      "query": "What amount will I earn while I am still on probation?",
+      "expected": "H02",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H02",
+          "H01"
+        ],
+        "hybrid": [
+          "H02",
+          "H01"
+        ],
+        "reranked": [
+          "H01",
+          "H02"
+        ]
+      }
+    },
+    {
+      "case": "S08",
+      "query": "Lương thử việc có được ghi chung với tiền thưởng không?",
+      "expected": "H02",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H02",
+          "H01",
+          "H11",
+          "H03",
+          "H15"
+        ],
+        "hybrid": [
+          "H02",
+          "H01",
+          "H11",
+          "H03",
+          "H15"
+        ],
+        "reranked": [
+          "H02",
+          "H01",
+          "H11",
+          "H03",
+          "H15"
+        ]
+      }
+    },
+    {
+      "case": "S09",
+      "query": "Tôi tìm con số tiền công thử việc ở phiếu nào?",
+      "expected": "H02",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H02",
+          "H01",
+          "H11",
+          "H09",
+          "H16"
+        ],
+        "hybrid": [
+          "H02",
+          "H01",
+          "H11",
+          "H09",
+          "H16"
+        ],
+        "reranked": [
+          "H02",
+          "H01",
+          "H11",
+          "H09",
+          "H16"
+        ]
+      }
+    },
+    {
+      "case": "S10",
+      "query": "Where should the employer write the trial wage?",
+      "expected": "H02",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H02",
+          "H01"
+        ],
+        "hybrid": [
+          "H02",
+          "H01"
+        ],
+        "reranked": [
+          "H02",
+          "H01"
+        ]
+      }
+    },
+    {
+      "case": "S11",
+      "query": "Is my monthly salary written in VND?",
+      "expected": "H03",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H03"
+        ],
+        "hybrid": [
+          "H03"
+        ],
+        "reranked": [
+          "H03"
+        ]
+      }
+    },
+    {
+      "case": "S12",
+      "query": "Which line separates the base wage from allowances?",
+      "expected": "H03",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H03"
+        ],
+        "hybrid": [
+          "H03"
+        ],
+        "reranked": [
+          "H03"
+        ]
+      }
+    },
+    {
+      "case": "S13",
+      "query": "Phụ cấp có nằm trong lương cơ bản không?",
+      "expected": "H03",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H03",
+          "H12",
+          "H09",
+          "H02",
+          "H06"
+        ],
+        "hybrid": [
+          "H03",
+          "H12",
+          "H09",
+          "H02",
+          "H06"
+        ],
+        "reranked": [
+          "H03",
+          "H12",
+          "H09",
+          "H02",
+          "H06"
+        ]
+      }
+    },
+    {
+      "case": "S14",
+      "query": "Tôi tìm khoản lương cố định trước các phụ cấp ở đâu?",
+      "expected": "H03",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H03",
+          "H02",
+          "H08",
+          "H06",
+          "H13"
+        ],
+        "hybrid": [
+          "H03",
+          "H02",
+          "H08",
+          "H06",
+          "H13"
+        ],
+        "reranked": [
+          "H03",
+          "H02",
+          "H08",
+          "H06",
+          "H13"
+        ]
+      }
+    },
+    {
+      "case": "S15",
+      "query": "Which amount is the recurring monthly salary before extras?",
+      "expected": "H03",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H03",
+          "H02",
+          "H08",
+          "H06",
+          "H16"
+        ],
+        "hybrid": [
+          "H03",
+          "H02",
+          "H08",
+          "H06",
+          "H16"
+        ],
+        "reranked": [
+          "H03",
+          "H02",
+          "H08",
+          "H06",
+          "H16"
+        ]
+      }
+    },
+    {
+      "case": "S16",
+      "query": "If payday falls on a day off, what record changes?",
+      "expected": "H04",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H04",
+          "H08",
+          "H12",
+          "H16",
+          "H10"
+        ],
+        "hybrid": [
+          "H04",
+          "H08",
+          "H12",
+          "H16",
+          "H10"
+        ],
+        "reranked": [
+          "H04",
+          "H08",
+          "H12",
+          "H16",
+          "H10"
+        ]
+      }
+    },
+    {
+      "case": "S17",
+      "query": "When does the workshop transfer monthly wages?",
+      "expected": "H04",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H03",
+          "H04",
+          "H01"
+        ],
+        "hybrid": [
+          "H03",
+          "H04",
+          "H01"
+        ],
+        "reranked": [
+          "H03",
+          "H04",
+          "H01"
+        ]
+      }
+    },
+    {
+      "case": "S18",
+      "query": "Ngày nhận lương rơi vào ngày nghỉ thì tra ở đâu?",
+      "expected": "H04",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H04",
+          "H07",
+          "H08",
+          "H01",
+          "H09"
+        ],
+        "hybrid": [
+          "H04",
+          "H07",
+          "H08",
+          "H01",
+          "H09"
+        ],
+        "reranked": [
+          "H04",
+          "H07",
+          "H08",
+          "H01",
+          "H09"
+        ]
+      }
+    },
+    {
+      "case": "S19",
+      "query": "Lịch chuyển lương hằng tháng ghi ngày nào?",
+      "expected": "H04",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H04",
+          "H08",
+          "H03",
+          "H11",
+          "H07"
+        ],
+        "hybrid": [
+          "H04",
+          "H08",
+          "H03",
+          "H11",
+          "H07"
+        ],
+        "reranked": [
+          "H04",
+          "H08",
+          "H03",
+          "H11",
+          "H07"
+        ]
+      }
+    },
+    {
+      "case": "S20",
+      "query": "Where do I check if payroll is on the 25th?",
+      "expected": "H04",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H04"
+        ],
+        "hybrid": [
+          "H04"
+        ],
+        "reranked": [
+          "H04"
+        ]
+      }
+    },
+    {
+      "case": "S21",
+      "query": "Where are the standard weekly hours recorded?",
+      "expected": "H05",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H05",
+          "H08",
+          "H06"
+        ],
+        "hybrid": [
+          "H05",
+          "H08",
+          "H07",
+          "H06"
+        ],
+        "reranked": [
+          "H05",
+          "H08",
+          "H07",
+          "H06"
+        ]
+      }
+    },
+    {
+      "case": "S22",
+      "query": "Which sheet lists the start and finish of each shift?",
+      "expected": "H05",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H05",
+          "H10",
+          "H02",
+          "H08",
+          "H06"
+        ],
+        "hybrid": [
+          "H05",
+          "H10",
+          "H02",
+          "H08",
+          "H06"
+        ],
+        "reranked": [
+          "H05",
+          "H10",
+          "H02",
+          "H08",
+          "H06"
+        ]
+      }
+    },
+    {
+      "case": "S23",
+      "query": "Bắt đầu và kết thúc ca làm xem ở bảng nào?",
+      "expected": "H05",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H05",
+          "H07",
+          "H01",
+          "H06",
+          "H10"
+        ],
+        "hybrid": [
+          "H05",
+          "H07",
+          "H01",
+          "H06",
+          "H10"
+        ],
+        "reranked": [
+          "H05",
+          "H07",
+          "H01",
+          "H06",
+          "H10"
+        ]
+      }
+    },
+    {
+      "case": "S24",
+      "query": "Theo lịch tiêu chuẩn tôi làm bao nhiêu giờ mỗi tuần?",
+      "expected": "H05",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H05",
+          "H08",
+          "H06",
+          "H10",
+          "H07"
+        ],
+        "hybrid": [
+          "H05",
+          "H08",
+          "H06",
+          "H10",
+          "H07"
+        ],
+        "reranked": [
+          "H05",
+          "H08",
+          "H06",
+          "H10",
+          "H07"
+        ]
+      }
+    },
+    {
+      "case": "S25",
+      "query": "How do I find my normal working hours across the week?",
+      "expected": "H05",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H05",
+          "H06"
+        ],
+        "hybrid": [
+          "H05",
+          "H07",
+          "H06"
+        ],
+        "reranked": [
+          "H05",
+          "H07",
+          "H06"
+        ]
+      }
+    },
+    {
+      "case": "S26",
+      "query": "Who signs off on extra hours after the scheduled shift?",
+      "expected": "H06",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H06",
+          "H05",
+          "H04",
+          "H08"
+        ],
+        "hybrid": [
+          "H06",
+          "H05",
+          "H04",
+          "H08"
+        ],
+        "reranked": [
+          "H06",
+          "H05",
+          "H04",
+          "H08"
+        ]
+      }
+    },
+    {
+      "case": "S27",
+      "query": "Which record shows the actual overtime worked?",
+      "expected": "H06",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H06",
+          "H12",
+          "H16",
+          "H10"
+        ],
+        "hybrid": [
+          "H06",
+          "H12",
+          "H16",
+          "H10"
+        ],
+        "reranked": [
+          "H06",
+          "H12",
+          "H16",
+          "H10"
+        ]
+      }
+    },
+    {
+      "case": "S28",
+      "query": "Trước khi tăng ca thì ai ghi yêu cầu?",
+      "expected": "H06",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H06",
+          "H08",
+          "H07",
+          "H05",
+          "H16"
+        ],
+        "hybrid": [
+          "H06",
+          "H08",
+          "H07",
+          "H05",
+          "H16"
+        ],
+        "reranked": [
+          "H06",
+          "H08",
+          "H07",
+          "H05",
+          "H16"
+        ]
+      }
+    },
+    {
+      "case": "S29",
+      "query": "Sổ làm thêm có ghi số giờ thực tế sau ca không?",
+      "expected": "H06",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H06",
+          "H05",
+          "H07",
+          "H10",
+          "H09"
+        ],
+        "hybrid": [
+          "H06",
+          "H05",
+          "H07",
+          "H10",
+          "H09"
+        ],
+        "reranked": [
+          "H06",
+          "H05",
+          "H07",
+          "H10",
+          "H09"
+        ]
+      }
+    },
+    {
+      "case": "S30",
+      "query": "If I work late, where does the shift lead record my confirmation?",
+      "expected": "H06",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H06",
+          "H10",
+          "H08",
+          "H14",
+          "H05"
+        ],
+        "hybrid": [
+          "H06",
+          "H10",
+          "H08",
+          "H14",
+          "H05"
+        ],
+        "reranked": [
+          "H06",
+          "H10",
+          "H08",
+          "H14",
+          "H05"
+        ]
+      }
+    },
+    {
+      "case": "S31",
+      "query": "Where can I find how long my lunch break lasts?",
+      "expected": "H07",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H07"
+        ],
+        "hybrid": [
+          "H07"
+        ],
+        "reranked": [
+          "H07"
+        ]
+      }
+    },
+    {
+      "case": "S32",
+      "query": "Does the roster include a start time for a meal break?",
+      "expected": "H07",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H07",
+          "H05",
+          "H15",
+          "H08",
+          "H01"
+        ],
+        "hybrid": [
+          "H07",
+          "H05",
+          "H15",
+          "H08",
+          "H01"
+        ],
+        "reranked": [
+          "H07",
+          "H05",
+          "H15",
+          "H08",
+          "H01"
+        ]
+      }
+    },
+    {
+      "case": "S33",
+      "query": "Bảng phân ca ghi thời lượng nghỉ trưa ở đâu?",
+      "expected": "H07",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H07",
+          "H05",
+          "H08",
+          "H15",
+          "H03"
+        ],
+        "hybrid": [
+          "H07",
+          "H05",
+          "H08",
+          "H15",
+          "H03"
+        ],
+        "reranked": [
+          "H07",
+          "H05",
+          "H08",
+          "H15",
+          "H03"
+        ]
+      }
+    },
+    {
+      "case": "S34",
+      "query": "Khoảng nghỉ ăn trong ca bắt đầu lúc nào?",
+      "expected": "H07",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H07",
+          "H05",
+          "H08",
+          "H01",
+          "H10"
+        ],
+        "hybrid": [
+          "H07",
+          "H05",
+          "H08",
+          "H01",
+          "H10"
+        ],
+        "reranked": [
+          "H07",
+          "H05",
+          "H08",
+          "H01",
+          "H10"
+        ]
+      }
+    },
+    {
+      "case": "S35",
+      "query": "Which schedule lets me check when to stop for lunch?",
+      "expected": "H07",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H05"
+        ],
+        "hybrid": [
+          "H05"
+        ],
+        "reranked": [
+          "H05"
+        ]
+      }
+    },
+    {
+      "case": "S36",
+      "query": "Who updates a change to my weekly day off?",
+      "expected": "H08",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H08",
+          "H04",
+          "H15",
+          "H01"
+        ],
+        "hybrid": [
+          "H08",
+          "H04",
+          "H15",
+          "H01"
+        ],
+        "reranked": [
+          "H08",
+          "H04",
+          "H15",
+          "H01"
+        ]
+      }
+    },
+    {
+      "case": "S37",
+      "query": "Where is each week's rest day marked?",
+      "expected": "H08",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H05",
+          "H08",
+          "H11",
+          "H15",
+          "H04"
+        ],
+        "hybrid": [
+          "H08",
+          "H05",
+          "H11",
+          "H15",
+          "H04"
+        ],
+        "reranked": [
+          "H08",
+          "H05",
+          "H11",
+          "H15",
+          "H04"
+        ]
+      }
+    },
+    {
+      "case": "S38",
+      "query": "Nếu đổi ngày nghỉ tuần thì ai sửa bảng?",
+      "expected": "H08",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H08",
+          "H04",
+          "H07",
+          "H05",
+          "H09"
+        ],
+        "hybrid": [
+          "H08",
+          "H04",
+          "H07",
+          "H05",
+          "H09"
+        ],
+        "reranked": [
+          "H08",
+          "H04",
+          "H07",
+          "H05",
+          "H09"
+        ]
+      }
+    },
+    {
+      "case": "S39",
+      "query": "Trong lịch tuần ngày nghỉ hằng tuần của tôi ở đâu?",
+      "expected": "H08",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H08",
+          "H04",
+          "H05",
+          "H07",
+          "H09"
+        ],
+        "hybrid": [
+          "H08",
+          "H04",
+          "H05",
+          "H07",
+          "H09"
+        ],
+        "reranked": [
+          "H08",
+          "H04",
+          "H05",
+          "H07",
+          "H09"
+        ]
+      }
+    },
+    {
+      "case": "S40",
+      "query": "Where does the team lead put the new day off each week?",
+      "expected": "H08",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H08",
+          "H05",
+          "H04",
+          "H10",
+          "H06"
+        ],
+        "hybrid": [
+          "H08",
+          "H05",
+          "H04",
+          "H10",
+          "H06"
+        ],
+        "reranked": [
+          "H08",
+          "H05",
+          "H04",
+          "H10",
+          "H06"
+        ]
+      }
+    },
+    {
+      "case": "S41",
+      "query": "Which form shows how much vacation I have left?",
+      "expected": "H09",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H09"
+        ],
+        "hybrid": [
+          "H09"
+        ],
+        "reranked": [
+          "H09"
+        ]
+      }
+    },
+    {
+      "case": "S42",
+      "query": "Does the annual leave form include the approval date?",
+      "expected": "H09",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H09",
+          "H06",
+          "H04",
+          "H15",
+          "H12"
+        ],
+        "hybrid": [
+          "H09",
+          "H06",
+          "H04",
+          "H15",
+          "H12"
+        ],
+        "reranked": [
+          "H09",
+          "H06",
+          "H04",
+          "H15",
+          "H12"
+        ]
+      }
+    },
+    {
+      "case": "S43",
+      "query": "Tôi xem số dư phép sau khi gửi đơn ở đâu?",
+      "expected": "H09",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H09",
+          "H15",
+          "H06",
+          "H16",
+          "H13"
+        ],
+        "hybrid": [
+          "H09",
+          "H15",
+          "H06",
+          "H16",
+          "H13"
+        ],
+        "reranked": [
+          "H09",
+          "H15",
+          "H06",
+          "H16",
+          "H13"
+        ]
+      }
+    },
+    {
+      "case": "S44",
+      "query": "Số ngày đề nghị nghỉ phép được lưu như thế nào?",
+      "expected": "H09",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H09",
+          "H08",
+          "H15",
+          "H16",
+          "H04"
+        ],
+        "hybrid": [
+          "H09",
+          "H08",
+          "H15",
+          "H16",
+          "H04"
+        ],
+        "reranked": [
+          "H09",
+          "H08",
+          "H15",
+          "H16",
+          "H04"
+        ]
+      }
+    },
+    {
+      "case": "S45",
+      "query": "Where do I check my paid leave balance?",
+      "expected": "H09",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H09"
+        ],
+        "hybrid": [
+          "H09"
+        ],
+        "reranked": [
+          "H09"
+        ]
+      }
+    },
+    {
+      "case": "S46",
+      "query": "Where is my main office address documented?",
+      "expected": "H10",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H10"
+        ],
+        "hybrid": [
+          "H10"
+        ],
+        "reranked": [
+          "H10"
+        ]
+      }
+    },
+    {
+      "case": "S47",
+      "query": "What date must be recorded if the worksite moves?",
+      "expected": "H10",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H04",
+          "H09",
+          "H15",
+          "H12",
+          "H10"
+        ],
+        "hybrid": [
+          "H10",
+          "H04",
+          "H09",
+          "H15",
+          "H12"
+        ],
+        "reranked": [
+          "H10",
+          "H04",
+          "H09",
+          "H15",
+          "H12"
+        ]
+      }
+    },
+    {
+      "case": "S48",
+      "query": "Đổi địa điểm làm việc cần lưu địa chỉ nào?",
+      "expected": "H10",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H10",
+          "H15",
+          "H16",
+          "H05",
+          "H06"
+        ],
+        "hybrid": [
+          "H10",
+          "H15",
+          "H16",
+          "H05",
+          "H06"
+        ],
+        "reranked": [
+          "H10",
+          "H15",
+          "H16",
+          "H05",
+          "H06"
+        ]
+      }
+    },
+    {
+      "case": "S49",
+      "query": "Hợp đồng ghi nơi làm việc chính ở phần nào?",
+      "expected": "H10",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H10",
+          "H14",
+          "H15",
+          "H05",
+          "H13"
+        ],
+        "hybrid": [
+          "H10",
+          "H14",
+          "H15",
+          "H05",
+          "H13"
+        ],
+        "reranked": [
+          "H10",
+          "H14",
+          "H15",
+          "H05",
+          "H13"
+        ]
+      }
+    },
+    {
+      "case": "S50",
+      "query": "Which record shows when a relocation takes effect?",
+      "expected": "H10",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H10",
+          "H12",
+          "H16"
+        ],
+        "hybrid": [
+          "H10",
+          "H12",
+          "H16"
+        ],
+        "reranked": [
+          "H10",
+          "H12",
+          "H16"
+        ]
+      }
+    },
+    {
+      "case": "S51",
+      "query": "What receipts are needed after a business trip?",
+      "expected": "H11",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H11"
+        ],
+        "hybrid": [
+          "H11"
+        ],
+        "reranked": [
+          "H11"
+        ]
+      }
+    },
+    {
+      "case": "S52",
+      "query": "Who records the travel reimbursement decision?",
+      "expected": "H11",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H11",
+          "H09",
+          "H15",
+          "H04",
+          "H08"
+        ],
+        "hybrid": [
+          "H11",
+          "H09",
+          "H15",
+          "H04",
+          "H08"
+        ],
+        "reranked": [
+          "H11",
+          "H09",
+          "H15",
+          "H04",
+          "H08"
+        ]
+      }
+    },
+    {
+      "case": "S53",
+      "query": "Xin hoàn công tác phí cần nộp chứng từ gì?",
+      "expected": "H11",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H11",
+          "H16"
+        ],
+        "hybrid": [
+          "H11",
+          "H16"
+        ],
+        "reranked": [
+          "H11",
+          "H16"
+        ]
+      }
+    },
+    {
+      "case": "S54",
+      "query": "Hồ sơ đi công tác có cần lịch trình không?",
+      "expected": "H11",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H11",
+          "H16",
+          "H09",
+          "H06",
+          "H07"
+        ],
+        "hybrid": [
+          "H11",
+          "H16",
+          "H09",
+          "H06",
+          "H07"
+        ],
+        "reranked": [
+          "H11",
+          "H16",
+          "H09",
+          "H06",
+          "H07"
+        ]
+      }
+    },
+    {
+      "case": "S55",
+      "query": "Which file links my itinerary to travel expenses?",
+      "expected": "H11",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H11",
+          "H16"
+        ],
+        "hybrid": [
+          "H11",
+          "H16"
+        ],
+        "reranked": [
+          "H11",
+          "H16"
+        ]
+      }
+    },
+    {
+      "case": "S56",
+      "query": "What condition should be recorded when I receive a laptop?",
+      "expected": "H12",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H12"
+        ],
+        "hybrid": [
+          "H12"
+        ],
+        "reranked": [
+          "H12"
+        ]
+      }
+    },
+    {
+      "case": "S57",
+      "query": "Where is an asset return signed off?",
+      "expected": "H12",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H12",
+          "H04"
+        ],
+        "hybrid": [
+          "H12",
+          "H04"
+        ],
+        "reranked": [
+          "H12",
+          "H04"
+        ]
+      }
+    },
+    {
+      "case": "S58",
+      "query": "Khi nhận máy tính tôi ghi mã tài sản ở đâu?",
+      "expected": "H12",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H12",
+          "H01",
+          "H07",
+          "H13",
+          "H05"
+        ],
+        "hybrid": [
+          "H12",
+          "H01",
+          "H07",
+          "H13",
+          "H05"
+        ],
+        "reranked": [
+          "H12",
+          "H01",
+          "H07",
+          "H13",
+          "H05"
+        ]
+      }
+    },
+    {
+      "case": "S59",
+      "query": "Trả thiết bị thì cập nhật biên bản nào?",
+      "expected": "H12",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H12",
+          "H03",
+          "H08",
+          "H04",
+          "H14"
+        ],
+        "hybrid": [
+          "H12",
+          "H03",
+          "H08",
+          "H04",
+          "H14"
+        ],
+        "reranked": [
+          "H12",
+          "H03",
+          "H08",
+          "H04",
+          "H14"
+        ]
+      }
+    },
+    {
+      "case": "S60",
+      "query": "Which handover record identifies the device I was issued?",
+      "expected": "H12",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H12",
+          "H13",
+          "H16",
+          "H10"
+        ],
+        "hybrid": [
+          "H12",
+          "H13",
+          "H16",
+          "H10"
+        ],
+        "reranked": [
+          "H12",
+          "H13",
+          "H16",
+          "H10"
+        ]
+      }
+    },
+    {
+      "case": "S61",
+      "query": "Who may read internal data in the sample workshop?",
+      "expected": "H13",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H13",
+          "H01",
+          "H04"
+        ],
+        "hybrid": [
+          "H13",
+          "H01",
+          "H04"
+        ],
+        "reranked": [
+          "H13",
+          "H01",
+          "H04"
+        ]
+      }
+    },
+    {
+      "case": "S62",
+      "query": "Who gets notified if confidential files are shared accidentally?",
+      "expected": "H13",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H13"
+        ],
+        "hybrid": [
+          "H13"
+        ],
+        "reranked": [
+          "H13"
+        ]
+      }
+    },
+    {
+      "case": "S63",
+      "query": "Danh mục bảo mật ghi người được tiếp cận ở đâu?",
+      "expected": "H13",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H13",
+          "H08",
+          "H07",
+          "H01",
+          "H15"
+        ],
+        "hybrid": [
+          "H13",
+          "H08",
+          "H07",
+          "H01",
+          "H15"
+        ],
+        "reranked": [
+          "H13",
+          "H08",
+          "H07",
+          "H01",
+          "H15"
+        ]
+      }
+    },
+    {
+      "case": "S64",
+      "query": "Nếu lộ thông tin do gửi nhầm thì báo cho ai?",
+      "expected": "H13",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H13",
+          "H15",
+          "H04"
+        ],
+        "hybrid": [
+          "H13",
+          "H15",
+          "H04"
+        ],
+        "reranked": [
+          "H13",
+          "H15",
+          "H04"
+        ]
+      }
+    },
+    {
+      "case": "S65",
+      "query": "Where can I find the contact for a data leak?",
+      "expected": "H13",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H13"
+        ],
+        "hybrid": [
+          "H13"
+        ],
+        "reranked": [
+          "H13"
+        ]
+      }
+    },
+    {
+      "case": "S66",
+      "query": "Where can I see a fixed term agreement's expiry date?",
+      "expected": "H14",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H14",
+          "H05",
+          "H11",
+          "H04",
+          "H09"
+        ],
+        "hybrid": [
+          "H14",
+          "H05",
+          "H11",
+          "H04",
+          "H09"
+        ],
+        "reranked": [
+          "H14",
+          "H05",
+          "H11",
+          "H04",
+          "H09"
+        ]
+      }
+    },
+    {
+      "case": "S67",
+      "query": "What confirmation do both parties keep after renewal?",
+      "expected": "H14",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H14",
+          "H06"
+        ],
+        "hybrid": [
+          "H14",
+          "H06"
+        ],
+        "reranked": [
+          "H14",
+          "H06"
+        ]
+      }
+    },
+    {
+      "case": "S68",
+      "query": "Ngày hiệu lực của hợp đồng xác định thời hạn ghi ở đâu?",
+      "expected": "H14",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H14",
+          "H10",
+          "H03",
+          "H13",
+          "H01"
+        ],
+        "hybrid": [
+          "H14",
+          "H10",
+          "H03",
+          "H13",
+          "H01"
+        ],
+        "reranked": [
+          "H14",
+          "H10",
+          "H03",
+          "H13",
+          "H01"
+        ]
+      }
+    },
+    {
+      "case": "S69",
+      "query": "Khi gia hạn hai bên lưu xác nhận gì?",
+      "expected": "H14",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H14",
+          "H01",
+          "H16",
+          "H10",
+          "H13"
+        ],
+        "hybrid": [
+          "H14",
+          "H01",
+          "H16",
+          "H10",
+          "H13"
+        ],
+        "reranked": [
+          "H14",
+          "H01",
+          "H16",
+          "H10",
+          "H13"
+        ]
+      }
+    },
+    {
+      "case": "S70",
+      "query": "Which page states the contract duration?",
+      "expected": "H14",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H07",
+          "H14"
+        ],
+        "hybrid": [
+          "H14",
+          "H07"
+        ],
+        "reranked": [
+          "H14",
+          "H07"
+        ]
+      }
+    },
+    {
+      "case": "S71",
+      "query": "What dates go on a resignation notice?",
+      "expected": "H15",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H15",
+          "H14"
+        ],
+        "hybrid": [
+          "H15",
+          "H14"
+        ],
+        "reranked": [
+          "H15",
+          "H14"
+        ]
+      }
+    },
+    {
+      "case": "S72",
+      "query": "Who records receipt when I quit?",
+      "expected": "H15",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H15",
+          "H09",
+          "H04",
+          "H08",
+          "H14"
+        ],
+        "hybrid": [
+          "H15",
+          "H09",
+          "H04",
+          "H08",
+          "H14"
+        ],
+        "reranked": [
+          "H15",
+          "H09",
+          "H04",
+          "H08",
+          "H14"
+        ]
+      }
+    },
+    {
+      "case": "S73",
+      "query": "Thông báo nghỉ việc cần ghi ngày gửi hay ngày cuối?",
+      "expected": "H15",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H15",
+          "H01",
+          "H09",
+          "H08",
+          "H10"
+        ],
+        "hybrid": [
+          "H15",
+          "H01",
+          "H09",
+          "H08",
+          "H10"
+        ],
+        "reranked": [
+          "H15",
+          "H01",
+          "H09",
+          "H08",
+          "H10"
+        ]
+      }
+    },
+    {
+      "case": "S74",
+      "query": "Tôi nộp đơn thôi việc thì ai ghi thời điểm nhận?",
+      "expected": "H15",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H15",
+          "H10",
+          "H01",
+          "H16",
+          "H14"
+        ],
+        "hybrid": [
+          "H15",
+          "H10",
+          "H01",
+          "H16",
+          "H14"
+        ],
+        "reranked": [
+          "H15",
+          "H10",
+          "H01",
+          "H16",
+          "H14"
+        ]
+      }
+    },
+    {
+      "case": "S75",
+      "query": "Which document identifies my intended last working day?",
+      "expected": "H15",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H15",
+          "H13",
+          "H05",
+          "H04",
+          "H08"
+        ],
+        "hybrid": [
+          "H15",
+          "H13",
+          "H05",
+          "H04",
+          "H08"
+        ],
+        "reranked": [
+          "H15",
+          "H13",
+          "H05",
+          "H04",
+          "H08"
+        ]
+      }
+    },
+    {
+      "case": "S76",
+      "query": "Who pays the tuition before enrollment?",
+      "expected": "H16",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H16",
+          "H08",
+          "H06"
+        ],
+        "hybrid": [
+          "H16",
+          "H08",
+          "H06"
+        ],
+        "reranked": [
+          "H16",
+          "H08",
+          "H06"
+        ]
+      }
+    },
+    {
+      "case": "S77",
+      "query": "Which file should contain the course fee invoice?",
+      "expected": "H16",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H16",
+          "H11"
+        ],
+        "hybrid": [
+          "H16",
+          "H11"
+        ],
+        "reranked": [
+          "H16",
+          "H11"
+        ]
+      }
+    },
+    {
+      "case": "S78",
+      "query": "Trước khóa học hồ sơ đào tạo ghi bên thanh toán nào?",
+      "expected": "H16",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H16",
+          "H11",
+          "H04",
+          "H06",
+          "H02"
+        ],
+        "hybrid": [
+          "H16",
+          "H11",
+          "H04",
+          "H06",
+          "H02"
+        ],
+        "reranked": [
+          "H16",
+          "H11",
+          "H04",
+          "H06",
+          "H02"
+        ]
+      }
+    },
+    {
+      "case": "S79",
+      "query": "Học phí được lưu cùng hóa đơn ở đâu?",
+      "expected": "H16",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H16",
+          "H11",
+          "H10",
+          "H15",
+          "H12"
+        ],
+        "hybrid": [
+          "H16",
+          "H11",
+          "H10",
+          "H15",
+          "H12"
+        ],
+        "reranked": [
+          "H16",
+          "H11",
+          "H10",
+          "H15",
+          "H12"
+        ]
+      }
+    },
+    {
+      "case": "S80",
+      "query": "Where does the agreement about training expenses go?",
+      "expected": "H16",
+      "date": "2025-06-01",
+      "rankings": {
+        "bm25": [
+          "H16",
+          "H11"
+        ],
+        "hybrid": [
+          "H16",
+          "H11"
+        ],
+        "reranked": [
+          "H16",
+          "H11"
+        ]
+      }
+    }
+  ]
+}

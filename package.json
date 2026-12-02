@@ -1,0 +1,25 @@
+{
+  "name": "clause-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser-based bilingual evidence finder for synthetic Vietnamese employment contracts.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "evaluate": "node tools/evaluate.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/vie": "1.0.0",
+    "pdfjs-dist": "5.4.624",
+    "tesseract.js": "6.0.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}
