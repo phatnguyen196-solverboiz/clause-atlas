@@ -22,6 +22,13 @@ jobs:
       - run: npm run evaluate
       - run: git diff --exit-code -- site/data/evaluation.json
       - run: npm run build
+      - name: Check search, uploads and OCR in Chrome
+        run: |
+          node tools/serve.mjs &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:4173/ -o /dev/null
+          CHROME_PATH="$(command -v google-chrome)" node tests/browser.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
